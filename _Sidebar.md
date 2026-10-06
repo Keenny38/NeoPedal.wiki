@@ -13,6 +13,7 @@
 - [Telemetry Viewer](Telemetry-Viewer)
 - [Race Calculator](Race-Calculator)
 - [Driver Stats](Driver-Stats)
+- [Race Results](Race-Results)
 - [Connections](Connections)
 
 **Help**
