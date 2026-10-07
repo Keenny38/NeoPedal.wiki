@@ -9,7 +9,7 @@ On first launch, the **setup wizard** asks a few questions. Every choice can be 
 1. **Welcome**: `English` or `Français`. The wizard switches language at once, the app once setup is finished.
 2. **Game**: the game to read telemetry from (`Le Mans Ultimate` or `rFactor 2`). A game running now is marked `Running` and picked for you.
 3. **Units**: `Metric` (km/h, °C, L, kPa, kg) or `Imperial` (mph, °F, gal, psi, lb), saved in the preset. A preset with mixed units can keep them (`Keep current units`). Each unit can be changed later in the preset units.
-4. **Appearance**: the window theme (`Modern Dark`, `Modern Light`, `Legacy Dark` or `Legacy Light`, each drawn in its colors), the overlay theme (the same four, with an overlay drawn in each), `Colorblind safe colors` and the modern font (JetBrains Mono). A preview shows overlays in the chosen style.
+4. **Appearance**: the window theme (`Modern Dark`, `Modern Light`, `Legacy Dark` or `Legacy Light`, each drawn in its colors), the overlay theme (the same four, with an overlay drawn in each), `Colorblind safe colors` and the modern font (values in monospace JetBrains Mono, labels in Barlow; off: each overlay in its own font). A preview shows overlays in the chosen style.
 5. **Overlays**: create a new preset (the name is checked as you type) or pick an existing one, then check the overlays to show, each shown as a picture: Relative, Standings, Deltabest, Fuel, Virtual Energy, Pedal, Gear, Steering Wheel, Tyre Temperature, Brake Temperature, Flag, Session, Weather, Radar, Track Map and Trailing. `Recommended` checks Relative, Deltabest, Fuel, Pedal, Gear and Flag. With an existing preset, the overlays it already shows are checked, and unchecking one turns it off; overlays not listed keep their state.
 6. **Ready**: every choice, with `Change` to go back to its step, and tips for the first drive.
 
@@ -61,16 +61,16 @@ Overlays appear when your car is on track and hide when you are in menus or not 
 
 While the overlay is unlocked you can move overlays with the mouse; once locked, they stay in place and clicks go through to the game. The lock state is kept between starts.
 
-1. **Unlock**: `Unlock Overlay` on the Home page, tray icon menu > uncheck `Lock Overlay`, the command palette or the `overlay_lock` hotkey. This starts the **edit mode**: a toolbar shows up at the top of the game screen, and every overlay shows its outline and name, also the ones that draw nothing yet and the ones hidden by `Auto Hide` or their visibility context (so you can place them from the game menus too).
+1. **Unlock**: `Unlock Overlay` on the Home page, tray icon menu > uncheck `Lock Overlay`, the command palette or the `overlay_lock` hotkey. Overlays stay as they are: move the mouse over one to see its outline, name and corner handle. For the **edit mode**, right-click an overlay > `Edit Mode`: a toolbar shows up at the top of the game screen, and every overlay shows its outline and name, also the ones that draw nothing yet and the ones hidden by `Auto Hide` or their visibility context (so you can place them from the game menus too). To start the edit mode at each unlock, turn on `enable_edit_mode_on_unlock` (`Config` > `Application` > `Overlay Editing`).
 2. **Drag** an overlay to move it. It snaps to screen edges, screen center and the edges and centers of the other overlays; hold `Ctrl` to move freely, `Shift` to keep the move horizontal or vertical. Alignment guides and the position of the overlay show while dragging. `Grid Move` moves overlays on a grid.
 3. **Fine-tune with the keyboard**: click an overlay to select it (solid outline), then arrow keys move it by one pixel (`Shift`: 10 pixels, one grid step with `Grid Move`). `Ctrl+Z` / `Ctrl+Y` undo and redo, `Delete` turns the overlay off, `Esc` unselects it.
 4. **Resize** an overlay with its corner handle: its size options (font size, bar size...) are scaled.
 5. Right-click an overlay for `Config`, `Center Horizontally`, `Center Vertically`, `Move to Screen` (same place on another monitor), `Visibility`, `Opacity`, `Undo`, `Reload` and `Disable`.
-6. **Lock** again when done: `Done` on the toolbar (or `Lock Overlay` in the right-click menu, tray menu or Home page).
+6. **Lock** again when done: `Lock Overlay` in the right-click menu, tray menu or Home page (`Done` on the edit mode toolbar).
 
 The toolbar has `Snap` (option `enable_magnetic_snap`), `Grid` and `Guides` toggles, `Undo` / `Redo`, `Overlays` (active overlays, uncheck one to turn it off, or open the Overlays page) and `Done`. Drag it by its grip. Its `✕` hides it and leaves the overlay unlocked; right-click an overlay > `Edit Mode` brings it back. Everything done while unlocked can be undone until the overlay is locked.
 
-An overlay already unlocked when the app starts does not start the edit mode: its outline and corner handle only show under the mouse, so nothing stays on screen if you drive with the overlay unlocked.
+Without the edit mode (and for an overlay already unlocked when the app starts), the outline and corner handle only show under the mouse, so nothing stays on screen if you drive with the overlay unlocked.
 
 ![Overlay edit mode](https://raw.githubusercontent.com/Keenny38/ModernTinyPedals/master/docs/changelog/0.22.0-overlay-edit-mode.png)
 
