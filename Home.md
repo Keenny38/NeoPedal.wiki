@@ -1,6 +1,6 @@
 # NeoPedal
 
-NeoPedal is a free, open-source telemetry overlay and analysis app for **Le Mans Ultimate** (LMU) and **rFactor 2**, on Windows and Linux. It is a modernized fork of [TinyPedal](https://github.com/TinyPedal/TinyPedal): the same data engine, with a new overlay design, a reworked interface, new tools and a lot of reliability work.
+NeoPedal is a free, open-source telemetry overlay and analysis app for **Le Mans Ultimate** (LMU) and **rFactor 2**, on Windows and Linux. Modern overlay design, a clear interface, many tools and a lot of reliability work.
 
 The app is built with PySide6 (Qt 6) and runs in English or French.
 
@@ -10,9 +10,9 @@ The app is built with PySide6 (Qt 6) and runs in English or French.
 
 - **88 configurable overlays** with a modern design (rounded panels, short labels, values colored by meaning), four themes (Modern or Legacy, dark or light, with a colorblind variant), and visibility per session type or pit state. The classic look is still available (Legacy themes).
 - **Race aids**: delta graph, gap trend, pit lane helper, stint timer, spotter, race notifications, tyre temperature trend.
-- **Black box**: an all-in-one view of the four wheels, brakes, suspension, damage, fuel and energy, with an incident log.
+- **Dashboard HUD** (formerly Black box): an all-in-one view of the four wheels, brakes, suspension, damage, fuel and energy, with an incident log.
 - **Telemetry viewer** drawn by the graphics card: every lap is recorded and can be compared, with a racing line map, corner analysis ("where time is lost"), session pace, XY plots, MoTeC import and export.
-- **Race calculator**: fuel, virtual energy and tyre strategy in one page, safety car and rain scenarios, several drivers, live race replanning, a `Live` tab with every value the game gives, share codes.
+- **Race calculator**: fuel, virtual energy and tyre strategy in one page, safety car and rain scenarios, several drivers, live race replanning, a `Live` tab with every value the game gives, race plan files.
 - **Driver stats**: your lap times per track and car, compared with community LMU lap times, with progression, session history linked to the race results (class position, game version), a driver card and lap times completed from the game results files.
 - **Race results**: classification, positions lap by lap, laps and events of every session read from the game results files, with the replay of the session one click away (LMU).
 - **Le Mans Ultimate data**: chat overlay, game replays and contacts, official delta, invalid lap, team stints and more, read from the game REST API with nothing to configure.
@@ -28,12 +28,12 @@ The app is built with PySide6 (Qt 6) and runs in English or French.
 | [Installation](Installation) | Windows installer, moving from a portable copy, Linux, running from source, uninstalling |
 | [Game Setup](Game-Setup) | Le Mans Ultimate and rFactor 2 setup on Windows and Linux |
 | [Getting Started](Getting-Started) | First launch, moving overlays, layout editor, configuring overlays, hotkeys |
-| [Overlays](Overlays) | Modern and classic design, themes, visibility, the list of all overlays, Black box |
-| [Presets and Settings](Presets-and-Settings) | Presets, share codes, trash, backups, global config, languages |
+| [Overlays](Overlays) | Modern and classic design, themes, visibility, the list of all overlays, Dashboard HUD |
+| [Presets and Settings](Presets-and-Settings) | Presets, preset packages, trash, backups, global config, languages |
 | [Telemetry Viewer](Telemetry-Viewer) | Lap recording and analysis, track map viewer |
 | [Race Calculator](Race-Calculator) | Fuel, energy and tyre strategy, live race, Race plan overlay |
 | [Driver Stats](Driver-Stats) | Career, levels, progression, sessions |
-| [Race Results](Race-Results) | Classification, positions lap by lap, laps and events of every session |
+| [Results & Replays](Race-Results) | Classification, positions lap by lap, laps and events of every session, game replays linked to them |
 | [Broadcast Director](Broadcast-Director) | Cast a Le Mans Ultimate race: director, cameras, commentator screen, broadcast graphics for your stream |
 | [Connections](Connections) | Remote control, WebSocket, web dashboard, stream overlays, VR, session recorder, game replays |
 | [Updates and Security](Updates-and-Security) | In-app updates, release files, verifying downloads, reporting a vulnerability |
@@ -50,10 +50,9 @@ Every option of every overlay, module and tool is described in the [settings ref
 - [Roadmap](https://github.com/Keenny38/ModernTinyPedals/blob/master/docs/ROADMAP.md)
 - [Contributing](https://github.com/Keenny38/ModernTinyPedals/blob/master/CONTRIBUTING.md)
 - [Security policy](https://github.com/Keenny38/ModernTinyPedals/blob/master/SECURITY.md): report vulnerabilities privately, never in a public issue
-- [Upstream TinyPedal](https://github.com/TinyPedal/TinyPedal)
 
 ## License and credits
 
-NeoPedal is a modified version of TinyPedal, Copyright (C) 2022-2026 TinyPedal developers (see [contributors](https://github.com/Keenny38/ModernTinyPedals/blob/master/docs/contributors.md) and [NOTICE.md](https://github.com/Keenny38/ModernTinyPedals/blob/master/NOTICE.md)).
+Copyright (C) 2022-2026 TinyPedal developers (see [contributors](https://github.com/Keenny38/ModernTinyPedals/blob/master/docs/contributors.md) and [NOTICE.md](https://github.com/Keenny38/ModernTinyPedals/blob/master/NOTICE.md)).
 
 It is free software under the [GNU GPL v3](https://github.com/Keenny38/ModernTinyPedals/blob/master/LICENSE.txt) or any later version, distributed WITHOUT ANY WARRANTY. The icon and images of the `images` folder are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the [Barlow](https://github.com/jpt/barlow) font under the SIL Open Font License 1.1. Third-party licenses are listed in [docs/licenses](https://github.com/Keenny38/ModernTinyPedals/blob/master/docs/licenses/THIRDPARTYNOTICES.txt).
