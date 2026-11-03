@@ -51,7 +51,7 @@ A client can change fields and changes at any time by sending a text message suc
 
 ## Web dashboard
 
-The web dashboard shows live data in a browser, for example on a phone or tablet next to your screen: gear, speed, RPM, delta, lap times, position, fuel (or virtual energy for LMU Hypercar and LMGT3), pedals, tyre and brake temperatures, time left. With LMU it also shows the official delta and marks invalid laps. The page uses the app language and your units.
+The web dashboard shows live data in a browser, for example on a phone or tablet next to your screen: gear, speed, RPM, delta, lap times, position, fuel (or virtual energy for LMU Hypercar and LMGT3), pedals, tyre and brake temperatures, time left. With LMU it also shows the official delta and marks invalid laps. Race reminders, `Server ready` and the errors of the app show as a banner at the top (phones vibrate). The page uses the app language and your units.
 
 1. Open `Settings` > `Web Dashboard` and turn on `enable_web_dashboard` (port `8338` by default, `web_dashboard_port`).
 2. To open it from another device, turn on `enable_lan_access`. Windows Firewall may ask you to allow the app the first time.
@@ -71,7 +71,7 @@ Stream overlays put your overlays in your stream as **browser sources**: no wind
 
 ![Stream overlays page](https://raw.githubusercontent.com/Keenny38/NeoPedal/master/docs/changelog/0.21.0-stream-overlays.png)
 
-1. Open the `Stream Overlays` page (`Tools` page, `Stream` in the navigation bar, or the command palette) and turn on `Enabled` (port `8339` by default).
+1. Open the `Stream Overlays` page (`Tools` menu, `Stream` in the navigation bar or under its `More`, or the command palette) and turn on `Enabled` (port `8339` by default).
 2. Click `Copy Address` next to a source.
 3. In OBS Studio: `Sources` > `+` > `Browser`, paste the address as `URL`, and set the width and height shown on the page. Streamlabs, XSplit, vMix and Twitch Studio have the same kind of source.
 
@@ -107,23 +107,33 @@ Good to know:
 
 - **OpenXR games**, on any runtime (SteamVR, Meta Quest Link / Air Link, Virtual Desktop, Windows Mixed Reality, Pimax, Varjo...), **experimental and off by default** (`enable_openxr_layer`): the app comes with its own OpenXR layer, a small DLL that OpenXR games load when they start. It draws the overlays over the game image. Games using Direct3D 11 (Le Mans Ultimate, rFactor 2 and most sim racing games), Direct3D 12 or Vulkan are supported; OpenGL games are not.
 - **SteamVR games** (OpenVR): shown as a SteamVR overlay as soon as SteamVR runs. The app never starts SteamVR, so Meta or Virtual Desktop users without SteamVR are not bothered. When an OpenXR game runs on SteamVR, only the OpenXR layer draws the overlays (no double image).
+- **Headsets that run through SteamVR** (Valve Index, HTC Vive, PlayStation VR2 with its PC adapter, Bigscreen Beyond, Pimax or Meta headsets set to SteamVR...): `enable_vr_overlay` is enough, in SteamVR games and in OpenXR games using SteamVR as runtime (Le Mans Ultimate). The OpenXR layer is not needed.
 - OpenXR games: start the app before the game. Overlays disappear from the headset within 2 seconds when the app is closed.
-- `enable_attach_to_headset` makes it follow your head; otherwise it is fixed in front of your seated position (recentering the view in the game moves it too).
+- `enable_attach_to_headset` makes it follow your head; otherwise it is fixed in front of your seated position. Recentering the view in a SteamVR game moves it too; in an OpenXR game it stays where SteamVR's seated position is (`Reset seated position` in SteamVR moves it).
 - `overlay_width_meters`, `distance_meters`, `vertical_offset_meters` and `horizontal_offset_meters` place it. `update_interval` sets the refresh (default `50` ms).
+
+Overlay not visible in the headset:
+
+- The VR overlay only shows what is visible on your desktop: with auto hide outside sessions, or in the game menus, there is nothing to show. Test on track.
+- Start SteamVR (or the app of your headset) before NeoPedal: the app checks for SteamVR every 5 seconds while you drive, every minute while overlays are paused.
+- Turn `enable_attach_to_headset` on: the overlay follows your head. If it appears, it was only out of view: turn the option back off and change `distance_meters` or `vertical_offset_meters`, or reset the seated position in SteamVR.
+- Steam and NeoPedal must run with the same rights: one of them run as administrator and not the other cannot connect.
+- `Help` > `Show Log` says what happened: `ENABLED: VR overlay (SteamVR)` once connected, `waiting for SteamVR` while SteamVR is not seen, `VR overlay unavailable` with the reason when the connection failed. Include those lines, the game and your version in a report.
 
 How the OpenXR layer is installed and removed:
 
 - With `enable_vr_overlay` and `enable_openxr_layer` on, the app registers the layer for your Windows user account only (registry key `HKEY_CURRENT_USER\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit`, no admin rights) while it runs.
-- Closing the app, turning an option off, or uninstalling the app removes it. Since 0.22.4 every start removes it unless `enable_openxr_layer` is on (0.22.3 registered it with `enable_vr_overlay` alone).
+- Closing the app, turning an option off, signing out of Windows or shutting it down with the app open, or uninstalling the app removes it. Since 0.22.4 every start removes it unless `enable_openxr_layer` is on (0.22.3 registered it with `enable_vr_overlay` alone).
 - To keep it out of one game, set the environment variable `DISABLE_NEOPEDAL_XR_LAYER=1` for that game. Games run as administrator ignore layers registered for the user.
 - Every OpenXR game loads it, Le Mans Ultimate too (its VR goes through OpenXR with the built-in OpenComposite). If an OpenXR game misbehaves or no longer starts in VR, turn `enable_openxr_layer` off and [open an issue](https://github.com/Keenny38/NeoPedal/issues): the layer is new and not yet tested on every headset. `Help` > `Show Log` says which graphics API the layer found in the game.
+- One app at a time draws in OpenXR games: a second NeoPedal (a portable copy next to the installed app) tells you the OpenXR layer is already used and leaves it to the first one, which keeps it when the second one closes.
 - After an app update, restart an OpenXR game that was already running: it keeps the layer it started with, which draws nothing for a newer app (`Help` > `Show Log` says so). The SteamVR overlay and the mirror window still work meanwhile.
 - Overlays far apart on your desktop cost nothing more in VR: only the overlays themselves are sent to the game, not the empty space between them.
 - From source: build the layer with CMake (`native/openxr_layer/CMakeLists.txt`), and `pip install openvr` for SteamVR.
 
 ### VR mirror window
 
-For OpenGL games, or to place overlays with another tool, turn on `enable_vr_mirror_window` in the same page. A desktop window shows all visible overlays as one image. Display it in your headset with a window capture tool such as OpenKneeboard, OVR Toolkit, XSOverlay or Desktop+. `mirror_background_color` sets its background; its position is remembered. Closing the window turns the mirror off until the next reload.
+For OpenGL games, or to place overlays with another tool, turn on `enable_vr_mirror_window` in the same page. A desktop window shows all visible overlays as one image. Display it in your headset with a window capture tool such as OpenKneeboard, OVR Toolkit, XSOverlay or Desktop+. `mirror_background_color` sets its background; its position is remembered (default place when it would open mostly off screen). Closing the window turns the mirror off until the next reload.
 
 ### VR Compatibility mode
 
@@ -133,7 +143,7 @@ For OpenGL games, or to place overlays with another tool, turn on `enable_vr_mir
 
 ### Session recorder
 
-`Tools` > `Advanced` > `Session Recorder` records the game's shared memory while you drive and plays it back through every overlay and module, without the game. Useful to test overlays and settings without the game, or to show an issue: attach a saved section to a bug report. To review an incident, the game replay (below) shows the real footage.
+`Tools` > `Session Recorder` records the game's shared memory while you drive and plays it back through every overlay and module, without the game. Useful to test overlays and settings without the game, or to show an issue: attach a saved section to a bug report. To review an incident, the game replay (below) shows the real footage.
 
 - `Start Recording` / `Stop Recording` while in game, or turn on `enable_auto_replay_recording` in the Recorder module to record each time you drive (`number_of_saved_replays` automatic recordings kept, default `20`; manual recordings are never removed).
 - Recordings are `.tpreplay` files in the `telemetry` folder (about 7 MB per minute). REST API data of LMU is recorded too.
@@ -146,7 +156,7 @@ The telemetry viewer can open the replay at the cursor position (`Open Replay He
 
 ### Game replays (Le Mans Ultimate)
 
-The `Replays` list and the `Replay` tab of [Results & Replays](Race-Results) (`Results` in the navigation bar, or `Tools` > `Results & Replays`) control replays saved by Le Mans Ultimate, through the game REST API (the game must be running). Each replay is linked to the results file of its session: pick a replay to see its results, or watch an event or a lap of the results in the replay. The pill at the top tells what the game is doing: not answering, in the menus, in a session, or replay open.
+The `Replays` list and the `Replay` tab of [Results & Replays](Race-Results) (`Results` in the navigation bar, or the `Tools` menu) control replays saved by Le Mans Ultimate, through the game REST API (the game must be running). Each replay is linked to the results file of its session: pick a replay to see its results, or watch an event or a lap of the results in the replay. The pill at the top tells what the game is doing: not answering, in the menus, in a session, or replay open.
 
 - **Replays**: the replays of `UserData/Replays` grouped by day (newest first), with track, session, event, time and size. Search by track or event, `All` / `Practice` / `Qualify` / `Race` filter, sort by date, size or track. `Watch` (or double-click, or `Enter`) opens one in the game, after confirmation (with a warning in a live session). `Open Folder` opens the replay folder.
 - **Replay files**: `Add` copies replay files (`.Vcr`) into the game replay folder (you can also drop them on the page), with a progress bar and `Stop Copy`; a file with the same name gets a number, `Name (2)`; nothing is copied if the disk lacks space. Right-click a replay (or the `...` menu for the selected replays) to `Export` it to another folder, `Rename` it, `Protect From Deletion` (star) or `Delete` it: deleted replays go to the Windows recycle bin, after confirmation, in the background with a progress bar and `Stop`; protected ones are always kept. Select several replays with `Ctrl` + click, a range with `Shift` + click, all with `Ctrl+A`. The `...` menu also cleans the folder up: delete replays older than a number of days, keep only the latest ones, delete the temporary files (`_vcr*.tmp`) the game leaves behind. A replay open in the game cannot be deleted or renamed.
@@ -162,6 +172,6 @@ The page asks the game only while the replays list or the `Replay` tab is shown,
 
 ### Broadcast director (Le Mans Ultimate)
 
-`Broadcast` in the navigation bar (or `Tools` > `Broadcast Director`) casts a race: live, driving or spectating an online race, or in a replay. Cars with live timing, every game camera in one click, an assisted or automatic director, a commentator screen, and its own **broadcast graphics** as a browser source (1920 x 1080) served by the stream overlay server, placed with a layout editor in your browser. See [Broadcast Director](Broadcast-Director).
+`Broadcast` in the navigation bar (or under its `More`, or the `Tools` menu) casts a race: live, driving or spectating an online race, or in a replay. Cars with live timing, every game camera in one click, an assisted or automatic director, a commentator screen, and its own **broadcast graphics** as a browser source (1920 x 1080) served by the stream overlay server, placed with a layout editor in your browser. See [Broadcast Director](Broadcast-Director).
 
 All options: [Remote Control](https://github.com/Keenny38/NeoPedal/blob/master/docs/customization.md#remote-control), [Web Dashboard](https://github.com/Keenny38/NeoPedal/blob/master/docs/customization.md#web-dashboard), [VR Overlay](https://github.com/Keenny38/NeoPedal/blob/master/docs/customization.md#vr-overlay), [Session recorder](https://github.com/Keenny38/NeoPedal/blob/master/docs/customization.md#session-recorder) and [Game replays](https://github.com/Keenny38/NeoPedal/blob/master/docs/customization.md#game-replays).

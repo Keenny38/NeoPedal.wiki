@@ -14,6 +14,7 @@
 - [Race Calculator](Race-Calculator)
 - [Driver Stats](Driver-Stats)
 - [Results & Replays](Race-Results)
+- [Upcoming Races](Upcoming-Races)
 - [Broadcast Director](Broadcast-Director)
 - [Connections](Connections)
 

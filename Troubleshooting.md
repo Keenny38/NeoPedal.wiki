@@ -12,7 +12,7 @@ Check, in this order:
 4. **Overlay turned on**: on the `Overlays` page, its switch must be on. Its `visibility_context` option may limit it to some sessions or to the pits.
 5. **Off screen**: an overlay left outside every screen (monitor unplugged, preset made on another computer) is shown on the nearest screen at startup, its saved position kept (`Settings` > `Compatibility` > `enable_window_position_correction`). You can also drag it in the screen view of the `Overlays` page, or right-click an overlay > `Move to Screen`. Positions are remembered per screen setup.
 6. **Maps**: with Le Mans Ultimate, Track Map, Navigation and Elevation use the official circuit of the game (Rest API access on; Elevation once a car drove on track). With rFactor 2 or the Rest API off, they need one complete, valid lap of the track (recorded by the Mapping module) before they draw anything.
-7. **Overlay shown but empty**: a data module it needs may be off. The `Module` page flags in orange the modules turned off that enabled overlays need: `Enable Them` turns them back on.
+7. **Overlay shown but empty**: a data module it needs may be off. The `Modules` category of `Settings` flags in orange the modules turned off that enabled overlays need: `Enable Them` turns them back on.
 
 ### Linux
 
@@ -24,6 +24,8 @@ Check, in this order:
 
 Overlays on the desktop are not visible in a VR headset. Use the SteamVR overlay or the VR mirror window: see [Connections](Connections#vr).
 
+VR overlay turned on but nothing in the headset: the overlay only shows what is visible on your desktop (test on track, not in the game menus), SteamVR must run before the app looks for it (started within 5 seconds while you drive), and `enable_attach_to_headset` tells apart an overlay placed out of view (it then follows your head) from one not shown at all. `Help` > `Show Log` says whether SteamVR was found (`ENABLED: VR overlay (SteamVR)`), is awaited (`waiting for SteamVR`) or refused the connection (`VR overlay unavailable`). Headsets running through SteamVR (Valve Index, HTC Vive, PlayStation VR2...) need no OpenXR layer. Details in [Connections](Connections#vr-overlay-experimental).
+
 ### Stream overlay sources empty
 
 The `Stream Overlays` page tells why its sources are empty when no overlay is shown: auto hide outside sessions, or the visibility options of the overlays. To stream a session you spectate or a replay, keep `Show overlays while spectating` on. On an ultrawide or triple screen, the `Layout` source shows the centre of the screen in 16:9 by default: move side overlays into the frame with `Edit Layout`, or choose `Whole screen` in `Format`. See [Connections](Connections#stream-overlays-obs-streamlabs-xsplit-vmix).
@@ -34,31 +36,16 @@ The `Stream Overlays` page tells why its sources are empty when no overlay is sh
 - **Le Mans Ultimate**: `Settings` > `Gameplay` > `Enable Plugins` must be on in the game.
 - **rFactor 2**: the shared memory plugin must be in `Bin64\Plugins`, turned on in the game, and the game restarted. If it does not appear in the game, install the `Visual C++ 2013` runtime from the game's `Support\Runtimes` folder.
 - **Linux**: see the plugin notes of [Game Setup](Game-Setup#summary).
-- **Overrides**: `enable_active_state_override` and `enable_player_index_override` (`API` > `Options`) change what is shown; turn them off unless you need them. Spectate mode also sets the player index.
-- **LMU REST data missing** (chat, team stints, official delta...): `url_port` in `API` > `Options` must match `WebUI port` in the game file `UserData\player\Settings.JSON` (default `6397`). See [LMU REST API](Game-Setup#lmu-rest-api-automatic).
+- **Overrides**: `enable_active_state_override` and `enable_player_index_override` (`API` > `API Options`) change what is shown; turn them off unless you need them. Spectate mode also sets the player index.
+- **LMU REST data missing** (chat, team stints, official delta...): `url_port` in `API` > `API Options` must match `WebUI port` in the game file `UserData\player\Settings.JSON` (default `6397`). See [LMU REST API](Game-Setup#lmu-rest-api-automatic).
 
-`Tools` > `Overlay Performance` > `Game data` shows the age of the shared memory data and the state of each REST data group: useful to see what the app receives.
+`Overlay Performance` (`Performance` in `Settings` > `Modules`, or the command palette `Ctrl+K`) > `Game data` shows the age of the shared memory data and the state of each REST data group: useful to see what the app receives.
 
 ## The app does not start
 
 ### Already running
 
 "NeoPedal is already running": only one copy runs at a time per settings folder. Look for its icon in the tray (it may be hidden in the tray overflow). The check uses a system lock released when the app closes or crashes, so a crashed copy never blocks the next start.
-
-### Safe mode
-
-If a start did not finish (crash, or app killed before the window and overlays were up for a few seconds), the next start asks whether to start in **safe mode**: plugins are not loaded and overlays are not started, so you can fix the settings that caused the problem (turn off an overlay or a plugin, for example).
-
-- The window title shows `Safe Mode`. Click `Restart Normally` in the notice, or `Window` > `Restart NeoPedal`, to start normally again.
-- You can force safe mode from the command line:
-
-```bash
-neopedal.exe --safe-mode
-```
-
-```bash
-python run.py --safe-mode
-```
 
 ### Settings file locked at start
 
@@ -76,18 +63,17 @@ If another program (antivirus, OneDrive or another sync tool, a backup tool) hol
 | `-h`, `--help` | List the arguments (from source) |
 | `-l`, `--log-level 0` / `1` / `2` | Warnings and errors only / all messages (default) / all messages, also to `neopedal.log` |
 | `-s`, `--single-instance 0` / `1` | Allow several copies at once / single instance (default). Driver stats are not recorded with `0`. |
-| `--safe-mode` | Start without plugins and overlays |
 
 ## Report a bug
 
 1. `Help` > `Create Bug Report…`, describe what you did, what happened and what you expected, then `Save Report…`. The ZIP contains logs, settings and system info; your user folder name, access codes, stream overlay access token and repository names are removed.
-2. Open an [issue](https://github.com/Keenny38/NeoPedal/issues/new): one problem per issue, with the app version (`Help` > `About`), the game, your system, the steps, and the report attached. `Open GitHub Issue…` of the bug report page opens a new issue in your browser with the app version, your system and your description already filled in (nothing is sent until you submit it there): attach the report to it.
+2. Open an [issue](https://github.com/Keenny38/NeoPedal/issues/new): one problem per issue, with the app version (`Help` > `About NeoPedal`), the game, your system, the steps, and the report attached. `Open GitHub Issue…` of the bug report page opens a new issue in your browser with the app version, your system and your description already filled in (nothing is sent until you submit it there): attach the report to it.
 
 Many problems come from other apps or plugins: turn them off to rule them out first. Security problems must be reported privately: see [Updates and Security](Updates-and-Security#reporting-a-vulnerability).
 
 ## Performance
 
-`Tools` > `Overlay Performance` measures the app. Click `Enable Monitoring`, then drive a few laps:
+`Overlay Performance` (`Performance` in `Settings` > `Modules`, or the command palette `Ctrl+K`) measures the app. Click `Enable Monitoring`, then drive a few laps:
 
 - `Widgets`: update and paint time of each overlay;
 - `App & modules`: CPU and memory of the app, its modules and the game connection;
@@ -116,7 +102,7 @@ Memory: overlays turned off and pages you have not opened take no memory (their 
 
 ## Reset the app
 
-- **Setup**: run `Help` > `Setup Wizard` again.
+- **Setup**: run `Help` > `Setup Wizard…` again.
 - **One preset**: create a default preset with `New` on the `Preset` page and load it, or restore a backup with `Restore`.
 - **Recorded data** of the current track and class: `Overlay` > `Reset Data`.
 - **A deleted preset**: `Trash` on the `Preset` page.
