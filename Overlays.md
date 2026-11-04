@@ -37,7 +37,7 @@ Other options of `Settings` > `Overlay Style` (they apply to all presets): `enab
 
 **Opacity of all overlays**: `overlay_opacity_percentage` makes every overlay more see-through at once, text included (`100` by default). It multiplies the `opacity` option of each overlay (right click › Opacity in edit mode), so `80` with an overlay at `0.9` shows it at 72%: one setting for all, each overlay keeps its own. It applies on screen, on stream and in VR.
 
-**Darker panels** (modern design): `background_opacity_percentage` sets the opacity of the overlay panels (`92` by default, `100` solid), and `enable_black_background` draws them in neutral black instead of the blue-tinted slate of the dark themes (Modern Light keeps its panels).
+**Darker panels** (modern design): `background_opacity_percentage` sets the opacity of the overlay panels (`92` by default, `100` solid), and `enable_black_background` draws them in neutral black instead of the blue-tinted slate of the dark themes (Modern White keeps its panels).
 
 ## Themes
 
@@ -46,13 +46,13 @@ Other options of `Settings` > `Overlay Style` (they apply to all presets): `enab
 | Theme | Look |
 |---|---|
 | `Modern Dark` | Default: modern design, slate neutrals, softer accent colors |
-| `Modern Light` | Modern design, light panels and dark text |
-| `Legacy Dark` | Classic look: classic layout, colors and fonts |
-| `Legacy Light` | Classic look with light panels and dark text |
+| `Modern Grey` | Modern design, neutral gray panels (no blue tint) |
+| `Modern White` | Modern design, light panels and dark text |
+| `Legacy Grey` | Classic look: classic layout, colors and fonts |
 
 `enable_colorblind_colors` turns on the colorblind safe variant of any theme (Okabe-Ito palette: red / green pairs become orange / blue).
 
-Light themes invert gray panels and text, keep colored backgrounds (flags, warnings) and darken the colors drawn on panels (heatmap temperatures, gains and losses) so they stay readable. Themes only change options that still have their default value: a color you customized is kept in every theme.
+Modern White inverts gray panels and text, keeps colored backgrounds (flags, warnings) and darkens the colors drawn on panels (heatmap temperatures, gains and losses) so they stay readable. Themes only change options that still have their default value: a color you customized is kept in every theme.
 
 The window of the app has the same four themes (`window_color_theme` in `Settings` > `Application` > `Interface`). Window and overlays have separate themes.
 
@@ -114,7 +114,7 @@ The **Speed Delta** overlay (off by default, `Timing` category) shows your speed
 The **Driver Rank** overlay (off by default, `Timing` category, Le Mans Ultimate) shows your **Driver Rank (DR)** and **Safety Rank (SR)** as the game menu shows them (rank, tier and progress to the next tier), and your **track limits points** against the points allowed per penalty of the race (`1.25/5`; no limit in practice and qualifying, which have no penalty).
 
 - Ranks are read from the game folder (`coherent_local_storage.json`, written by the game menu, only read): they change once the game menu shows new ones, after an online race. A dash while they are unknown (game folder not found, never signed in online).
-- Recent game versions no longer keep ranks in that file while the game runs. To keep them up to date, keep `enable_online_driver_ranks` on (`Settings` > `Application` > `Online`, on by default): the app reads your ranks from RaceControl the way the game menu does (sign-in with a Steam ticket of the running game, ranks only; the ticket and sign-in are never saved), at start (unless read less than 30 minutes before), 3 and 15 min after each session and every 30 minutes while the game runs (few requests: RaceControl refuses a connection that asks too much, the game's too, and the app then asks nothing for an hour or more). Privacy: this sends the Steam session ticket of the game (it identifies your Steam account) and, in online sessions, the names of the other drivers, over HTTPS to raceos.gg, the online service of the game run by a third party (not NeoPedal), only while the game runs. Turn the option off to send nothing; ranks then stay at the last ones the game menu saved. The Driver Stats card then says `Ranks of RaceControl, updated <date>`.
+- Recent game versions write ranks in that file when the game closes: the last ones seen are shown with their date (kept in `driver_ranks.history` of the global config folder). RaceOS (the online service of the game, read with the game's Steam ticket) is never asked: a developer of Le Mans Ultimate said third-party apps must not call it.
 - The game folder is found like for race results (folder chosen on the `Results` page, else your Steam libraries); you are found by the Steam account last signed in, else by your game profile name.
 - `show_progress` shows the progress to the next tier; each item can be shown or hidden (`show_driver_rank`, `show_safety_rank`, `show_track_limits`), with its own prefix and colors in the classic design. The modern design shows each rank in its color, with the progress as a bar.
 
@@ -150,9 +150,9 @@ Each part has its own on/off option (car body, wheel name, tyre drawing and its 
 - **Fuel, Virtual Energy: each value on its own** (both designs): remaining, refuelling (refilling), estimated laps and minutes, consumption per lap, saving target, pit stops, early pit stops, delta consumption, end remaining, and fuel ratio and fuel bias (Virtual Energy) each have their own `show_*` option, all on by default. Classic layout: a hidden value leaves an empty place while the value above or below it is shown, so both rows stay aligned. Modern design: the tiles follow one another, the top part is left out with both remaining and refuelling hidden.
 - **Relative, Standings, Rivals: `Track Limits` column** (modern design, Le Mans Ultimate, off by default): the track limits points of each driver, amber once any, red one point before the penalty in races.
 - **Relative, Standings: `Car Number` column** (modern design, Le Mans Ultimate, `column_car_number`, off by default): the number the game shows for each car (`#4`), before the driver name. Online, the server gives every car of a split its own number whatever its livery (a McLaren in livery `#397` can be `#4`), the number of the game standings: it is read from the game Rest API every 5 seconds while the column is shown, a dash while the game does not answer (rFactor 2, menus). Your own number is brighter.
-- **Relative, Standings: `Nationality` column** (modern design, `column_nationality`, off by default): the flag of each driver's country, before the driver name (header `Nat`). Yours comes from your game profile (`Nationality` of `UserData/player/Settings.JSON`). Other drivers of an online session: their RaceControl profile, read with Driver & Safety Ranks (`enable_online_driver_ranks` on, no extra request). AI drivers carry the names of real FIA WEC, Le Mans and ELMS drivers: their nationality comes from a list of 464 drivers bundled with the app (2023 to 2026 entry lists), matched without accents or case. No flag when the nationality is unknown. Your flag is also shown on the Home and Driver Stats driver cards, and in a driver's profile in Upcoming Races.
+- **Relative, Standings: `Nationality` column** (modern design, `column_nationality`, off by default): the flag of each driver's country, before the driver name (header `Nat`). Yours comes from your game profile (`Nationality` of `UserData/player/Settings.JSON`). Other drivers of an online server: the nationality the game gives for them (local Rest API, `/rest/multiplayer/teams`, no extra request). AI drivers carry the names of real FIA WEC, Le Mans and ELMS drivers: their nationality comes from a list of 464 drivers bundled with the app (2023 to 2026 entry lists), matched without accents or case. No flag when the nationality is unknown. Your flag is also shown on the Home and Driver Stats driver cards, and in a driver's profile in Upcoming Races.
 - **Standings, Relative, Rivals: team names** (modern design, `show_team_name` in the `Driver Name` column options, off by default): the team of each car right after the driver name, smaller and dimmer (endurance and team races). Le Mans Ultimate gives the team the game shows (custom liveries online show the team their players chose), read from its Rest API every 10 seconds; otherwise the team comes from the livery name (`BMW M Team WRT 2025 #15:LM` gives `BMW M Team WRT`). `team_name_width` sets the room added for it.
-- **Relative, Standings, Rivals: `Driver & Safety Rank` column** (modern design, Le Mans Ultimate, `column_driver_ranks`, off by default): `S2 P3` in rank colors, dashes while unknown. Yours and your team members' always; every other driver's with `enable_online_driver_ranks` on: while the game is on an online server (practice, race, private server), the app asks RaceControl the profiles of the drivers of the session by name (drivers joining the session asked within 15 seconds, known ones again every hour and 5 minutes after each session; drivers leaving are no longer shown). The game badge of each driver is a column of its own (`Driver Badge`, `column_driver_badge`, off by default): shown with or without the ranks, moved on its own (the badge alone is enough to spot a risky driver ahead). The **Session** overlay can show the average of the field (`show_field_level`, `S3 · G1`), and Standings the strength of field of each class at the end of its class header (`show_class_sof`, `SoF S2 40% · G1 15%`).
+- **Relative, Standings, Rivals: `Driver & Safety Rank` column** (modern design, Le Mans Ultimate, `column_driver_ranks`, off by default): `S2 P3` in rank colors, dashes while unknown. Yours and your team members' (game menu file); other drivers' ranks are not known (they came from RaceOS, which third-party apps must not call): dashes. The game badge of each driver is a column of its own (`Driver Badge`, `column_driver_badge`, off by default): shown with or without the ranks, moved on its own (the badge alone is enough to spot a risky driver ahead).
 
 ![Standings: class header and class order](https://raw.githubusercontent.com/Keenny38/NeoPedal/master/docs/changes/2026-10-11-standings-class-header.png)
 
@@ -184,7 +184,7 @@ Overlays are grouped by the categories of the `Overlays` page filter. Names are 
 | Relative Finish Order | Estimated finish order between the leader and you, with refuelling estimate |
 | Rivals | Cars ahead and behind you in your class |
 | Sectors | Sector times and gaps; best sectors from the first lap, the out and in lap included (only the sectors through the pit lane or of a lap invalidated by the game are left out) |
-| Session | Clock, session name, time left, lap, position |
+| Session | Clock, session name, time left, lap, position, field pace (community level of your class, option) |
 | Speed Delta | Speed difference to the best, session best, stint best and last lap at the same place of the lap, see [above](#speed-delta) |
 | Standings | Classification with selectable columns, class headers and class order |
 | Stint History | Previous stints |
